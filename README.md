@@ -1,57 +1,45 @@
-# 🎓 theTutor
+﻿# theTutor
 
-A secure, responsive full-stack workspace ecosystem designed for student productivity and task organization. **theTutor** features a robust asynchronous backend powered by FastAPI, persistent user session authentication tracking, and a dynamic user interface complete with automatic interface locking for unauthenticated visitors.
+A responsive full-stack learning and course workspace built with a FastAPI backend, SQLite persistence, manual (bcrypt) and Google OAuth authentication flows, and interactive course/sandbox views.
 
----
+## About the Project
 
-## 📖 About the Project
+theTutor brings course browsing, syllabus modules, interactive lab exercises, and user session tracking together in one streamlined application without heavy framework overhead:
 
-**theTutor** was born out of a simple observation: modern digital learning environments are scattered. Students frequently battle context switching—moving between chaotic task lists, lecture schedules, and fragmented study trackers, which breaks focus and adds unnecessary friction to the learning journey. 
+- API & Data Layer: A FastAPI backend paired with SQLite databases (theTutor.db and curriculum.db) for user accounts, course catalogs, module steps, and completion progress.
+- Session & Route Flow: Uses browser localStorage (session_user_id) for client-side session tracking alongside dedicated pages for the home catalog slider, Explore search/filtering, course syllabi, practice assessments, and the interactive workspace.
 
-This project bridges that gap by engineering a centralized, highly secure productivity workspace. At its core, the project focuses on two foundational pillars: **absolute data isolation** and a **frictionless user experience**. 
+## Key Features
 
-Rather than adopting heavy, over-engineered frameworks, the architecture deliberately utilizes a streamlined, performance-first stack:
-* **The Performance Engine:** A highly performant FastAPI backend paired with serverless SQLite data streams ensures near-zero latency when processing user information and task updates.
-* **The Secure Viewport Guard:** The front-end interaction layers utilize native browser memory pipelines (`localStorage`) coupled with custom CSS glassmorphic overlays. This setup ensures that if a user session expires or a guest attempts to breach the interface, the app immediately intercepts the event at the browser boundary—frosting over the private dashboard area while keeping the main structural layout beautifully intact.
+- FastAPI Backend: Handles course catalog queries, module step loading, progress recording, and authentication routes.
+- Course Catalog & Practice Labs: Browse courses on the home and Explore pages, inspect course modules, and launch interactive exercises from /course or /assessments.
+- Interactive Workspace: Step-by-step module instructions and sandbox verification with progress persistence (POST /api/complete-module).
+- Session Tracking: Stores session_user_id in localStorage to maintain active user context across pages and display completed modules.
 
-Designed with responsiveness and scalability in mind, **theTutor** serves as a robust baseline for multi-database architectures, built to scale seamlessly from basic profile logging to a fully real-time Kanban task management board.
+## Project Tech Stack
 
----
+- Backend: FastAPI, Uvicorn, Pydantic, HTTPX, python-dotenv
+- Security & Auth: bcrypt password hashing, Google OAuth redirect flow
+- Database: SQLite3 (sqlite3)
+- Frontend: HTML5, CSS3 (Flexbox/Grid), Vanilla JavaScript
 
-## 🚀 Key Features
+## Getting Started Locally
 
-* **Asynchronous API Engine:** Built using FastAPI for rapid request handling and optimal backend execution speeds.
-* **Persistent Session Bridge:** Leverages browser `localStorage` pipelines to keep users logged in seamlessly across page reboots and browser closures.
-* **Responsive Auth Gate:** An overlay architecture that dynamically freezes and frosts over (`backdrop-filter: blur`) the dashboard viewport if an unauthenticated user attempts to view private workspace spaces, while keeping structural header navbars completely active and operational.
-* **Relational Data Storage:** Utilizes a localized SQLite database engine for fast, serverless database interactions.
+1. Clone the repository
 
----
+    git clone https://github.com/shreyaCoding225/theTutor.git
+    cd theTutor
 
-## 🛠️ Project Tech Stack
+2. Activate the Virtual Environment
 
-* **Backend:** FastAPI (Python 3.14+)
-* **Database:** SQLite3 / SQLAlchemy
-* **Frontend:** Semantic HTML5, CSS3 (Flexbox/Grid positioning layouts), Vanilla JavaScript (ES6 Modules)
+    .\fastapi-env\Scripts\Activate.ps1
 
----
+3. Install Dependencies
 
-## 🏁 Getting Started Locally
+    pip install -r requirements.txt
 
-### 1. Clone the repository
-```bash
-git clone [https://github.com/shreyaCoding225/theTutor.git](https://github.com/shreyaCoding225/theTutor.git)
-cd theTutor
-```
+4. Spin Up the Development Server
 
-### 2. Activate the Virtual Environment
-```PowerShell
-# On Windows PowerShell:
-.\fastapi-env\Scripts\Activate.ps1
-```
+    uvicorn main:app --reload
 
-### 3. Spin Up the Development Server
-```bash
-uvicorn main:app --reload
-```
-
-Open your browser and navigate to http://127.0.0.1:8000 to interact with the system live!
+Open your browser and navigate to http://127.0.0.1:8000 to interact with the application.
