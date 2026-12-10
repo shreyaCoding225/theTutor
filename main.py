@@ -344,7 +344,7 @@ async def serve_workspace_page(course_id: int, module: str):
         return HTMLResponse(content="<h2>Workspace template missing.</h2>", status_code=404)
     
 
-# to load the contents to couse workspace
+# to load the contents to course workspace
 @app.get("/api/module-steps")
 async def get_module_steps(module: str):
     conn = sqlite3.connect("curriculum.db")

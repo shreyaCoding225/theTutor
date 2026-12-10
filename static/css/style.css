@@ -331,13 +331,90 @@ a {
     display: none;
 }
 
-.card{
-    height:85%;
-    width: 200px;
-    min-width: 200px;
+.horiz .card,
+.horiz .card * {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+}
+
+.horiz .card {
+    height: 86%;
+    width: 245px;
+    min-width: 245px;
     flex-shrink: 0;
-    background-color: #030426;
-    color: white;
+    background-color: #0b102b;
+    border: 1.5px solid #2b3a78;
+    border-radius: 10px;
+    padding: 14px;
+    color: #f4f7ff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.horiz .card:hover {
+    transform: translateY(-3px);
+    border-color: #6b8cff;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+}
+
+/* Top filled box for difficulty level */
+.horiz .course-level {
+    align-self: flex-start;
+    background-color: #1c2b66;
+    border: 1px solid #3c56b8;
+    color: #9cb6ff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Middle/main filled box for title and description */
+.horiz .card-body-box {
+    flex: 1;
+    background-color: #131b42;
+    border: 1px solid rgba(156, 182, 255, 0.18);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.horiz .card h3 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.horiz .card p {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #cfd8f5;
+    overflow: hidden;
+}
+
+/* Bottom filled strip/box for action */
+.horiz .card-footer-box {
+    background-color: #1f337a;
+    color: #eef3ff;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
 }
 
 
