@@ -1,45 +1,42 @@
 ﻿# theTutor
 
-A responsive full-stack learning and course workspace built with a FastAPI backend, SQLite persistence, manual (bcrypt) and Google OAuth authentication flows, and interactive course/sandbox views.
+A full-stack learning workspace where students can sign in, browse a course catalog, and work through course modules. Built with FastAPI and SQLite.
 
-## About the Project
+## Features
 
-theTutor brings course browsing, syllabus modules, interactive lab exercises, and user session tracking together in one streamlined application without heavy framework overhead:
+- **Sign-in & session persistence:** Manual login (bcrypt password verification) and Google sign-in via OAuth2, with session_user_id stored in browser localStorage
+- **Course catalog (Explore & Home):** Browse courses from SQLite, filter by role or keyword on Explore, and jump into modules or practice labs from the home slider and assessments page
+- **Course content and modules:** View course syllabi and open interactive workspace modules with step-by-step instructions and a live code/preview sandbox
+- **Progress tracking:** Records completed modules in SQLite (POST /api/complete-module) and displays completed badges on course modules
+- **Profile page:** View user profile details and active session state
+- **Auth gate:** Frosted/blurred UI overlay for unauthenticated visitors while keeping header navigation usable
 
-- API & Data Layer: A FastAPI backend paired with SQLite databases (theTutor.db and curriculum.db) for user accounts, course catalogs, module steps, and completion progress.
-- Session & Route Flow: Uses browser localStorage (session_user_id) for client-side session tracking alongside dedicated pages for the home catalog slider, Explore search/filtering, course syllabi, practice assessments, and the interactive workspace.
+## Tech Stack
 
-## Key Features
+- **Backend:** FastAPI, Uvicorn, Pydantic, HTTPX, python-dotenv
+- **Database:** SQLite (sqlite3)
+- **Frontend:** HTML, CSS (Flexbox/Grid, glassmorphism), vanilla JavaScript
+- **Auth:** Manual credentials (bcrypt) and Google OAuth2
 
-- FastAPI Backend: Handles course catalog queries, module step loading, progress recording, and authentication routes.
-- Course Catalog & Practice Labs: Browse courses on the home and Explore pages, inspect course modules, and launch interactive exercises from /course or /assessments.
-- Interactive Workspace: Step-by-step module instructions and sandbox verification with progress persistence (POST /api/complete-module).
-- Session Tracking: Stores session_user_id in localStorage to maintain active user context across pages and display completed modules.
+## Getting Started
 
-## Project Tech Stack
+1. Clone the repo
+   git clone https://github.com/shreyaCoding225/theTutor.git
+   cd theTutor
 
-- Backend: FastAPI, Uvicorn, Pydantic, HTTPX, python-dotenv
-- Security & Auth: bcrypt password hashing, Google OAuth redirect flow
-- Database: SQLite3 (sqlite3)
-- Frontend: HTML5, CSS3 (Flexbox/Grid), Vanilla JavaScript
+2. Create and activate a virtual environment
+   python -m venv fastapi-env
+   # Windows: .\fastapi-env\Scripts\Activate.ps1
+   # Mac/Linux: source fastapi-env/bin/activate
 
-## Getting Started Locally
+3. Install dependencies
+   pip install -r requirements.txt
 
-1. Clone the repository
+4. Add a .env file with your Google OAuth credentials
+   GOOGLE_CLIENT_ID=...
+   GOOGLE_CLIENT_SECRET=...
 
-    git clone https://github.com/shreyaCoding225/theTutor.git
-    cd theTutor
+5. Initialize/seed the database, then run the server
+   uvicorn main:app --reload
 
-2. Activate the Virtual Environment
-
-    .\fastapi-env\Scripts\Activate.ps1
-
-3. Install Dependencies
-
-    pip install -r requirements.txt
-
-4. Spin Up the Development Server
-
-    uvicorn main:app --reload
-
-Open your browser and navigate to http://127.0.0.1:8000 to interact with the application.
+Open http://127.0.0.1:8000
